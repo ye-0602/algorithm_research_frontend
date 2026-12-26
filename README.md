@@ -209,11 +209,7 @@ npm run dev
 - [项目报告（论文背景 → 方法 → 实验 → 偏差分析）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告.md)
 - [论文逐格对照复现报告](algorithms/ssvr_tfjf_speech_watermark/docs/复现报告.md)
 - [线下演示与华为云部署操作手册](algorithms/ssvr_tfjf_speech_watermark/docs/线下演示与部署操作手册.md)
-- [华为云部署指南](algorithms/ssvr_tfjf_speech_watermark/deploy/华为云部署指南.md)
-- [汇报逐字稿（14 页 PPT 逐页台词 + 备用问答）](algorithms/ssvr_tfjf_speech_watermark/docs/汇报逐字稿_PPT到演示.md)
-- [演示脚本与台上操作步骤表](algorithms/ssvr_tfjf_speech_watermark/docs/演示脚本_台上操作步骤表.md)
-- [线下演示自检清单](algorithms/ssvr_tfjf_speech_watermark/docs/线下演示自检清单.md)
-- [提交操作手册（逐步照做版）](algorithms/ssvr_tfjf_speech_watermark/docs/提交操作手册_逐步照做.md)
+- [华为云部署指南](algorithms/ssvr_tfjf_speech_watermark/deploy/docs/华为云部署指南.md)
 - [实验结果表与配图目录](algorithms/ssvr_tfjf_speech_watermark/results/)（含 `snr_pesq_grid.csv`、`ber_common_attacks.csv`、`ber_desync_attacks.csv`、`baseline_compare.csv`、`ssvr_stats.csv` 与 8 张配图）
 - [算法研究平台原始说明（baseline）](docs/platform_overview.md)
 

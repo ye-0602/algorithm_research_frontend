@@ -14,7 +14,6 @@
 | 本地演示 | `python start_demo.py` → `http://127.0.0.1:8000/` |
 | 项目报告 | [`docs/项目报告.md`](docs/项目报告.md) |
 | 演示与部署手册 | [`docs/线下演示与部署操作手册.md`](docs/线下演示与部署操作手册.md) |
-| 提交操作手册（逐步照做） | [`docs/提交操作手册_逐步照做.md`](docs/提交操作手册_逐步照做.md)（填空→重建→改名→推送→网盘→邮件→收尾，含判定标准） |
 | 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
 | 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频 / Word 报告 / 汇报 PPT / 演示录屏） |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
@@ -430,7 +429,6 @@ SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 | 源码工程 | `ssvr_tfjf_watermark/`（含 `data/` 与 `results/`） | ✅ |
 | 项目报告（Word） | 不随本仓库提交 | ✅ 由队友完成后上传，改名后随邮件提交 |
 | 演示与部署手册 | `docs/线下演示与部署操作手册.md` | ✅ |
-| 提交操作手册 | `docs/提交操作手册_逐步照做.md` | ✅ 逐步照做版 |
 | 汇报 PPT | 不随本仓库提交 | ✅ 改名后随邮件提交 |
 | 论文逐格对照 | `docs/复现报告.md` | ✅ |
 | 华为云部署 | `http://1.94.232.200/` | ✅ 已部署，**当前运行中**（演示/提交前跑 `scripts/check_cloud.py` 自检） |
