@@ -13,7 +13,6 @@
 | 线上演示 | `http://1.94.232.200/`（华为云 ECS `ssvr-tfjf-demo`，**当前运行中**） |
 | 本地演示 | `python start_demo.py` → `http://127.0.0.1:8000/` |
 | 项目报告 | [`docs/项目报告.md`](docs/项目报告.md) |
-| 演示与部署手册 | [`docs/线下演示与部署操作手册.md`](docs/线下演示与部署操作手册.md) |
 | 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
 | 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频 / Word 报告 / 汇报 PPT / 演示录屏） |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
@@ -192,8 +191,7 @@ ssvr_tfjf_watermark/
 │   └── docs/华为云部署指南.md   # 控制台逐步操作 + 实际部署记录 + 停机/开机流程
 ├── docs/
 │   ├── 项目报告.md                            # 课程报告
-│   ├── 复现报告.md                            # 论文逐格对照（脚本生成）
-│   └── 线下演示与部署操作手册.md              # 演示时间轴、开机流程、提交规范
+│   └── 复现报告.md                            # 论文逐格对照（脚本生成）
 ├── results/                    # 实验输出（CSV / JSON / figures/）
 ├── check_env.py                # 环境自检（5 段式，末行 [READY]）
 ├── verify_web.py               # Web 五链路冒烟测试（末行 [PASSED]）
@@ -333,8 +331,7 @@ python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目
 
 ## 8. 华为云部署（已实际上线）
 
-完整逐步操作见 **[deploy/docs/华为云部署指南.md](deploy/docs/华为云部署指南.md)**，
-演示当天的开机与自检流程见 **[docs/线下演示与部署操作手册.md](docs/线下演示与部署操作手册.md) §3.2**。
+完整逐步操作见 **[deploy/docs/华为云部署指南.md](deploy/docs/华为云部署指南.md)**。
 
 **本项目已部署实例**（2026-12-25 在队友账号上重建）：通用计算增强型 `c7.2xlarge.2`
 （8 vCPU / 16 GiB / Intel Ice Lake，**无 GPU**），Ubuntu 22.04.5 LTS，EIP **1.94.232.200**，
@@ -428,7 +425,6 @@ SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 | --- | --- | --- |
 | 源码工程 | `ssvr_tfjf_watermark/`（含 `data/` 与 `results/`） | ✅ |
 | 项目报告（Word） | 不随本仓库提交 | ✅ 由队友完成后上传，改名后随邮件提交 |
-| 演示与部署手册 | `docs/线下演示与部署操作手册.md` | ✅ |
 | 汇报 PPT | 不随本仓库提交 | ✅ 改名后随邮件提交 |
 | 论文逐格对照 | `docs/复现报告.md` | ✅ |
 | 华为云部署 | `http://1.94.232.200/` | ✅ 已部署，**当前运行中**（演示/提交前跑 `scripts/check_cloud.py` 自检） |
