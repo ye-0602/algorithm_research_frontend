@@ -39,7 +39,7 @@ def main() -> None:
     port = _free_port(args.port)
     url = f"http://{args.host}:{port}/"
     print(f"[demo] starting on {url}   (Ctrl+C to stop)")
-    print("[demo] 页面提供：① 水印嵌入  ② 水印检测  ③ 攻击仿真  ④ 方法与参数  ⚡ 一键演示")
+    print("[demo] 页面提供：① 水印嵌入  ② 水印检测  ③ 攻击仿真  ④ 方法与参数  一键演示")
 
     if not args.no_browser:
         threading.Timer(1.5, lambda: webbrowser.open(url)).start()

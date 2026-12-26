@@ -1,6 +1,6 @@
 """Build the Word version of the project report from ``docs/项目报告.md``.
 
-    python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目报告_合并版.docx
+    python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目报告.docx
 
 Formatting follows the course convention: A4, 2.5 cm margins, 1.5 line
 spacing, 宋体 五号 body text, 黑体 headings, three-line tables, figures
@@ -449,7 +449,7 @@ def build(src: Path, out: Path, root: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="docs/项目报告.md")
-    ap.add_argument("--out", default="docs/项目报告_合并版.docx")
+    ap.add_argument("--out", default="docs/项目报告.docx")
     args = ap.parse_args()
 
     src = Path(args.src)

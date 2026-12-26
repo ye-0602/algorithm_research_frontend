@@ -138,7 +138,7 @@ echo "公网访问地址: http://$(curl -s ifconfig.me || echo '<EIP>')/"
 
 cat <<'EOF'
 
-部署完成 ✅
+部署完成
 
   本机自检   : curl http://127.0.0.1:8000/api/health
   公网访问   : http://<ECS弹性公网IP>/            （浏览器打开即前端）

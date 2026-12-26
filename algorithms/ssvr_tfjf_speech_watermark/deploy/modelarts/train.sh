@@ -5,7 +5,7 @@
 #   1. 把整个项目打包上传到 OBS：  obsutil cp -r ssvr_tfjf_watermark obs://<bucket>/code/
 #   2. 控制台 → ModelArts → AI 开发平台 → 训练作业 → 新建作业
 #      - 代码来源：OBS，选择上面的 code/ 目录
-#      - 资源规格：GPU（先在结算页确认代金券可抵扣该机型）
+#      - 资源规格：GPU（先在结算页确认机型与可用区）
 #      - 启动文件： train.sh
 #      - 超时：24h（本项目实际 5~15 分钟）
 #   3. 或用 ModelArts SDK / 华为云 CLI 直接创建（见下方注释）

@@ -1,6 +1,6 @@
 # 赵佳鑫3493_李思衡2609：A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF
 
-> 本文件是**本组成果说明**，不是平台模板的副本。算法研究平台（baseline）的原始介绍保留在 [平台说明](docs/platform_overview.md)，接入规范见 [算法接入规范](docs/算法接入规范.md)，本组的提交自查见 [接入自查清单](docs/接入自查清单.md)。
+> 算法研究平台（baseline）的原始介绍见 [平台说明](docs/platform_overview.md)。
 
 ## 1. 小组与项目
 
@@ -12,11 +12,11 @@
 | 成员 | 赵佳鑫（学号后 4 位 3493）、李思衡（学号后 4 位 2609）；组内共享 GitHub 账号 `ye-0602` |
 | 方法 ID | `ssvr_tfjf_speech_watermark` |
 | 本组仓库与提交分支 | https://github.com/ye-0602/algorithm_research_frontend ，分支 `feature/group-ssvr-tfjf-speech-watermark` |
-| 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频 / Word 报告 / 汇报 PPT / 演示录屏） |
+| 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
 
 本组方法解决的是**语音合法性认证**：在语音中嵌入人耳不可感知、经得起内容保持操作（CPO）的比特信息，接收端**不需要原始音频**即可判断「这段语音是否由授权系统生成、内容是否未被篡改」。输入为 16 kHz 单声道语音，输出为嵌入水印后的语音与一份盲提取判决报告；目标效果是在保持较高信噪比与主观质量的同时，让载荷在常见攻击与失同步攻击下仍可恢复，并给出与载荷内容无关的盲判决结论。
 
-分工：李思衡负责论文精读与算法复现（DTCWT / TFJF / SSVR / 式 (19)）、THCHS-30 全量实验与消融、可训练判决层训练、华为云部署、汇报 PPT、平台接入与冷启动验证，以及课程要求的成果提交与邮件交付；赵佳鑫负责早期简化实现与 Web 演示流程、Word 报告与演示手册、部署备选方案、一键演示与环境自检工具。
+分工：李思衡负责论文精读与算法复现（DTCWT / TFJF / SSVR / 式 (19)）、THCHS-30 全量实验与消融、可训练判决层、华为云部署与平台接入；赵佳鑫负责早期简化实现与 Web 演示流程、一键演示与环境自检工具、部署备选方案与项目报告。
 
 ## 2. 论文与代码来源
 
@@ -123,7 +123,7 @@ python start_demo.py         # 启动 http://127.0.0.1:8000/
 python verify_web.py         # 末行应为 [PASSED]
 ```
 
-云端自建与重启（华为云 ECS，Ubuntu 22.04）：
+云端部署（华为云 ECS，Ubuntu 22.04）：
 
 ```bash
 cd algorithms/ssvr_tfjf_speech_watermark
@@ -185,13 +185,13 @@ npm run dev
 | 攻击仿真全量 | `GET /api/simulate` | 25 行（14 常见 + 10 失同步 + WECHAT×2）全部返回 |
 | 盲提取闭环 | 嵌入 → 下载 → 再上传检测 | 载荷还原为 `LEGIT-2026`，判决「检测到水印」，偏离占比 1.0（阈值 0.5） |
 | 平台契约 | 公网 `multipart/form-data` 实测 | HTTP 200 + `Access-Control-Allow-Origin: *`；产物可直接下载；错误入参返回 400 + `{"error": ...}` |
-| 云端 7 项自检 | `scripts/check_cloud.py` | 7/7 PASS，退出码 0 |
+| 云端自检 | 公网各接口逐项请求 | 7 项全部通过 |
 | 前端可用性 | 浏览器逐页签点选 + F12 控制台 | 5 个页签全部可用，0 报错 0 警告 |
 | 平台前端契约 | `npm test`、`npm run build` | 通过（见本 PR 描述） |
 
 ### 接口当前是否可用
 
-`http://1.94.232.200/api/platform/process` 当前**在线可用**，接口形态为 HTTP（80 端口）。该实例为按需计费（1.7518 元/小时），若临时关闭需重新开机。
+`http://1.94.232.200/api/platform/process` 当前**在线可用**，接口形态为 HTTP（80 端口）。
 
 ### 已知问题与尚未实现的部分
 
@@ -208,7 +208,6 @@ npm run dev
 - [本组算法子项目完整说明（工程结构、接口清单、实验命令）](algorithms/ssvr_tfjf_speech_watermark/README.md)
 - [项目报告（论文背景 → 方法 → 实验 → 偏差分析）](algorithms/ssvr_tfjf_speech_watermark/docs/项目报告.md)
 - [论文逐格对照复现报告](algorithms/ssvr_tfjf_speech_watermark/docs/复现报告.md)
-- [华为云部署指南](algorithms/ssvr_tfjf_speech_watermark/deploy/docs/华为云部署指南.md)
 - [实验结果表与配图目录](algorithms/ssvr_tfjf_speech_watermark/results/)（含 `snr_pesq_grid.csv`、`ber_common_attacks.csv`、`ber_desync_attacks.csv`、`baseline_compare.csv`、`ssvr_stats.csv` 与 8 张配图）
 - [算法研究平台原始说明（baseline）](docs/platform_overview.md)
 

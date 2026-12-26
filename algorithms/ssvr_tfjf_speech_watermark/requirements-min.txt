@@ -1,8 +1,8 @@
 # SSVR / TFJF 语音水印复现 —— 最小运行依赖（不含 pesq）
 #
-# 用途：助教 / 同学在没有 C 编译器的机器（典型：Windows 无 MSVC）上快速跑起来。
+# 用途：没有 C 编译器的机器（典型：Windows 无 MSVC）使用本清单。
 # 与 requirements.txt 的唯一区别是去掉了 pesq —— 它是 C 扩展，编译失败会让
-# 整条 `pip install -r requirements.txt` 中断，导致「助教运行失败」。
+# 整条 `pip install -r requirements.txt` 中断。
 #
 #   pip install -i https://repo.huaweicloud.com/repository/pypi/simple/ \
 #       --trusted-host repo.huaweicloud.com -r requirements-min.txt

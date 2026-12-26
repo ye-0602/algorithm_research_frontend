@@ -5,7 +5,7 @@
 # 为什么要单独一个脚本：
 #     deploy/deploy_to_ecs.py 打包时会**排除 data/**（音频有 20 MB，传到
 #     GitHub 也不合适），所以云端部署完代码后还需要单独把音频推上去，
-#     否则「⚡ 一键演示」只能用内置合成载波，SNR 与报告数值不一致。
+#     否则「一键演示」只能用内置合成载波，SNR 与报告数值不一致。
 #
 # 用法：
 #     python deploy/push_data.py --host <EIP> --user root --password-file <密码文件>

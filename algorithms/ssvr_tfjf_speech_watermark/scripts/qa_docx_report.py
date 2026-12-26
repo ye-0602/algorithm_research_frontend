@@ -1,6 +1,6 @@
 """QA the generated Word report: structure + leaked Markdown syntax.
 
-    python scripts/qa_docx_report.py --docx docs/项目报告_合并版.docx
+    python scripts/qa_docx_report.py --docx docs/项目报告.docx
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def is_code_paragraph(para: Paragraph) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--docx", default="docs/项目报告_合并版.docx")
+    ap.add_argument("--docx", default="docs/项目报告.docx")
     args = ap.parse_args()
 
     doc = Document(str(Path(args.docx)))

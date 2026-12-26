@@ -40,7 +40,7 @@ python "$REPO/tests/smoke_test.py"
 
 cat <<'EOF'
 
-环境就绪 ✅
+环境就绪
   训练判决层 : python scripts/train_detector.py --manifest data/thchs30/manifest.txt --num-utts 40 --out models/detector.pt
   复现实验表 : python scripts/run_experiments.py --manifest data/thchs30/manifest.txt --num-utts 20 --out results
   真实场景   : python scripts/run_case_study.py --manifest data/thchs30/manifest.txt --num-utts 10 --out results

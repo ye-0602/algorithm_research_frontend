@@ -226,7 +226,7 @@ def build(results: Path) -> str:
 
     # ---- 6. case study --------------------------------------------------
     if case:
-        parts.append("\n\n## 6. 真实场景失效案例（我们新增的实验，对应加分项）\n")
+        parts.append("\n\n## 6. 真实场景失效案例（本组新增的实验）\n")
         rows = []
         for r in case:
             rows.append([r["scenario"], f(r["ber_threshold_percent"]),

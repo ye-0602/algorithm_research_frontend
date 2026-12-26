@@ -14,12 +14,12 @@
 | 本地演示 | `python start_demo.py` → `http://127.0.0.1:8000/` |
 | 项目报告 | [`docs/项目报告.md`](docs/项目报告.md) |
 | 选题编号 | **N024** —— A Robust Watermarking Method for Speech Legitimacy Authentication Based on SSVR and TFJF |
-| 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频 / Word 报告 / 汇报 PPT / 演示录屏） |
+| 资源下载 | [百度网盘](https://pan.baidu.com/s/1ixZQHA7JBvh6Z7bJuGS1PQ) 提取码 `8888`（源码 zip 含 68 条 THCHS-30 音频） |
 | 仓库地址 | https://github.com/lym-lab/algorithm_research_frontend （分支 `feature/group-ssvr-tfjf-speech-watermark`，本组源码在 `algorithms/ssvr_tfjf_speech_watermark/`） |
 
 > **组员与分工**
-> 赵佳鑫（学号后 4 位 3493）：早期简化实现与 Web 演示流程、Word 报告与演示手册、部署备选方案、一键演示与环境自检工具
-> 李思衡（学号后 4 位 2609）：论文精读与算法复现、THCHS-30 全量实验与消融、可训练判决层、华为云部署、汇报 PPT、平台接入与冷启动验证、课程要求的成果提交与邮件交付
+> 赵佳鑫（学号后 4 位 3493）：早期简化实现与 Web 演示流程、部署备选方案、一键演示与环境自检工具、项目报告
+> 李思衡（学号后 4 位 2609）：论文精读与算法复现、THCHS-30 全量实验与消融、可训练判决层、华为云部署、平台接入与适配端点
 
 ---
 
@@ -115,7 +115,7 @@ python scripts/prepare_data.py --source thchs30 --num-utts 60 --out data/thchs30
 python scripts/prepare_data.py --source local --wav-dir /path/to/wavs --out data/local
 ```
 
-> 仓库不含音频（`.gitignore` 已排除 `data/thchs30/wav/`）。缺少数据时「⚡ 一键演示」
+> 仓库不含音频（`.gitignore` 已排除 `data/thchs30/wav/`）。缺少数据时「一键演示」
 > 会自动改用内置合成类语音载波（`src/wm/sample.py`），SNR 与报告数值不同属预期行为。
 
 ### 3.3 一条命令自检 + 启动
@@ -162,7 +162,7 @@ ssvr_tfjf_watermark/
 ├── scripts/
 │   ├── prepare_data.py         # THCHS-30 流式下载与预处理
 │   ├── run_experiments.py      # 复现论文 Table 1/2/6/7/11 + 出图
-│   ├── run_case_study.py       # 真实场景失效案例（加分项）
+│   ├── run_case_study.py       # 真实场景失效案例
 │   ├── run_baseline_compare.py # 两版实现对比（5 变体 × 14+10 攻击）
 │   ├── train_detector.py       # GPU 训练可训练判决层
 │   ├── make_report.py          # 生成 docs/复现报告.md（论文逐格对照）
@@ -186,8 +186,7 @@ ssvr_tfjf_watermark/
 │   ├── docker-compose.yml      # 备选：一条命令拉起容器
 │   ├── nginx.conf              # 备选：手工 nginx 站点配置
 │   ├── wm-watermark.service    # 备选：systemd + venv 单元
-│   ├── modelarts/              # ModelArts Notebook 方案
-│   └── docs/华为云部署指南.md   # 控制台逐步操作 + 实际部署记录 + 停机/开机流程
+│   └── modelarts/              # ModelArts Notebook 方案
 ├── docs/
 │   ├── 项目报告.md                            # 课程报告
 │   └── 复现报告.md                            # 论文逐格对照（脚本生成）
@@ -239,7 +238,7 @@ print("BER", ber(res.bits, det["bits"]))                # 无攻击应为 0
 | ② 水印检测 | 上传（受攻击的）音频 → 盲检 → 还原载荷文本、SSVR 分布、比特串 |
 | ③ 攻击仿真 | 一键跑完 14 + 10 攻击 + 1 真实场景 → BER 柱状图与明细 |
 | ④ 方法与参数 | 算法公式、TFJF 分档说明、实现要点 |
-| ⚡ 一键演示 | 内置载波 + 默认载荷 `LEGIT-2026`，1 秒内出 6 张指标卡、波形对比、逐攻击柱状图与明细表 |
+| 一键演示 | 内置载波 + 默认载荷 `LEGIT-2026`，1 秒内出 6 张指标卡、波形对比、逐攻击柱状图与明细表 |
 
 ### 5.4 接口清单（10 个）
 
@@ -285,7 +284,7 @@ python scripts/train_detector.py --manifest data/thchs30/manifest.txt --num-utts
 # 报告与配图
 python scripts/make_report.py --results results --out docs/复现报告.md
 python scripts/make_report_figures.py --results results
-python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目报告_合并版.docx
+python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目报告.docx
 ```
 
 产出：
@@ -330,20 +329,12 @@ python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目
 
 ## 8. 华为云部署（已实际上线）
 
-完整逐步操作见 **[deploy/docs/华为云部署指南.md](deploy/docs/华为云部署指南.md)**。
+**本项目已部署实例**：通用计算增强型 `c7.2xlarge.2`
+（8 vCPU / 16 GiB / Intel Ice Lake，**无 GPU**），Ubuntu 22.04.5 LTS，EIP **1.94.232.200**，**当前状态：运行中**。
+**systemd（`wm-watermark`）与 nginx 均已 `enable`，开机约 1 分钟自动恢复服务。**
 
-**本项目已部署实例**（2026-12-25 在队友账号上重建）：通用计算增强型 `c7.2xlarge.2`
-（8 vCPU / 16 GiB / Intel Ice Lake，**无 GPU**），Ubuntu 22.04.5 LTS，EIP **1.94.232.200**，
-按需 **1.7518 元/小时**。**当前状态：运行中**。
-**systemd（`wm-watermark`）与 nginx 均已 `enable`，开机约 1 分钟自动恢复服务，无需再上传代码。**
-
-> **历史**：2026-12-14 / 12-21 曾用 GPU 加速型 `pi2.2xlarge.4`（Tesla T4 16 GiB / 8 vCPU / 32 GiB，
-> 按需 7.3608 元/小时，实例名 `ecs-6840-a529`）完成首次上线与合并版验收，该实例**已于 2026-12-25 释放**；
-> 当时的实测数据与关机前快照保留在 `results/_e2e/cloud_preshutdown.txt`
-> （**该快照里的旧 IP 与旧规格属历史记录，不要改动**）。
-> 换 CPU 的理由：在线推理不需要 GPU——`bootstrap.sh` 的 `nvidia-smi` 失败会自动跳过、
-> torch 默认不装（`INSTALL_TORCH=0`），判决层训练早已在本机 RTX 4060 完成；
-> 成本从 7.3608 元/小时降到 1.7518 元/小时。
+在线推理为纯 CPU 计算，不需要 GPU：`bootstrap.sh` 的 `nvidia-smi` 失败会自动跳过、
+torch 默认不装（`INSTALL_TORCH=0`），判决层训练在本机 RTX 4060 完成。
 
 一键部署（从本机推送到 ECS）：
 
@@ -351,8 +342,6 @@ python scripts/build_docx_report.py --src docs/项目报告.md --out docs/项目
 python deploy/deploy_to_ecs.py --host 1.94.232.200 --user root --password-file <密码文件>
 # 打包 → SFTP → 解包 → bootstrap.sh → systemd uvicorn → nginx 反代 80 → 健康检查
 # → http://1.94.232.200/  即可访问前端
-# 也可：ECSPW='<root密码>' python deploy/deploy_to_ecs.py --host 1.94.232.200 --user root
-# 注：workspace\cloud\ssvr_rsa 是 OpenSSH 格式私钥，paramiko 解析不了，不要用 --key
 ```
 
 备选部署路径（无需重新走脚本时使用）：
@@ -370,18 +359,11 @@ python deploy/cloud_case_study.py --host 1.94.232.200 --user root --num-utts 10 
     --skip-detector --out-suffix _cloud
 ```
 
-公网验收结果（2026-12-21 合并版实测）：`GET /api/health` → `status ok / fs 16000 / capacity 50 bps`；
+公网实测（2026-12-21）：`GET /api/health` → `status ok / fs 16000 / capacity 50 bps`；
 `POST /api/embed`（j=8, d=0.3, adaptive）→ HTTP 200、0.53 s、**BER 0.00%**、
 SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 `GET /api/demo`（一键演示）→ HTTP 200、1.48 s、SNR 21.2971 dB、PESQ 2.6006、BER 0.00%、422 bits / 422 frames、11 行攻击、载荷 `LEGIT-2026` 完整还原。
 嵌入→下载→盲提取闭环已通过：上传含水印 wav 到 `/api/detect` 还原出 `LEGIT-2026`。
-
-要点提醒：
-
-- 代金券**只抵扣 GPU 加速型实例的计算费**，带宽/云硬盘/OBS 单独计费
-- **以结算页优惠券下拉框能否选中该券为准**判断适用性
-- 推理服务是纯 CPU DSP 计算，**推理用通用型 CPU 实例即可**，GPU 只在训练判决层时用
-- **演示/验收结束后请在控制台停机**，按需实例会持续抵扣代金券；开机/关机均需**本人**完成短信验证码（操作保护）
 
 ---
 
@@ -395,7 +377,7 @@ SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 | SNR @ j=8 TFJF | 22.37 dB | **20.80 dB**（低 1.56 dB） | 偏差随 j 收敛，j≥lf/16 时在 ±0.5 dB 内，见下方分析 |
 | SNR @ j=1 d=0.3 | 24.26 dB | 21.02 dB（低 3.24 dB） | 同上，小 j 处偏差最大 |
 | PESQ @ j=8 TFJF | 3.28 | **2.28**（云端实测，10 条平均） | 与 SNR 偏差同源；本机无 MSVC 时为空 |
-| 无攻击 BER | 0 | **0** | ✅ 一致 |
+| 无攻击 BER | 0 | **0** | 一致 |
 | LF4 低通 / EA 回声消除 | 0% / 0.18% | 8.34% / 4.16% | 论文攻击参数细节不可得，属未消除偏差 |
 
 **SNR 偏差的根因分析**：嵌入引入的失真等于 `|s−1|·(实支路 3 级近似的带内信号)`，
@@ -412,7 +394,7 @@ SNR 21.3765 dB、**PESQ 2.6421**、载荷编解码完全一致；
 
 诊断脚本：`tests/diag_mp3_delay.py`、`tests/diag_silence.py`。
 
-**真实场景失效边界（加分项，详见 `docs/项目报告.md` §3.3 / §4.2）**：
+**真实场景失效边界（详见 `docs/项目报告.md` §3.3 / §4.2）**：
 常规 IM 转码链路水印存活（MP3 64k×2 → 0.04%），但**带变速的编辑器链路 BER 50.14%**，
 即本方法覆盖分发链路、覆盖不了内容再编辑。
 
